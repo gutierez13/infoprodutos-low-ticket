@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/piloto-financas",
+      "destination": "/piloto-financas/",
+      "permanent": false
+    },
+    {
+      "source": "/piloto-ia",
+      "destination": "/piloto-ia/",
+      "permanent": false
+    }
+  ]
+}
