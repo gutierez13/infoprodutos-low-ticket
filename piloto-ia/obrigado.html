@@ -85,12 +85,88 @@
       font-size: 12px;
       color: #8b95a5;
     }
+    .site-footer {
+      max-width: 680px;
+      margin: 22px auto 0;
+      padding: 16px 8px 0;
+      text-align: center;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .footer-disclaimer {
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: #9ca3af;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: underline;
+      padding: 2px 4px;
+      font-family: inherit;
+    }
+    .footer-links button:hover { color: #e2e8f0; }
+    .legal-modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 9999;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .legal-modal-backdrop.open { display: flex; }
+    .legal-modal {
+      background: #171a21;
+      border: 1px solid #262b36;
+      border-radius: 12px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      padding: 24px;
+      color: #d1d5db;
+      position: relative;
+      text-align: left;
+    }
+    .legal-modal h2 {
+      font-size: 18px;
+      color: #f4f6f8;
+      margin-bottom: 12px;
+      padding-right: 28px;
+    }
+    .legal-modal p {
+      font-size: 13.5px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+    .legal-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: #9ca3af;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .legal-modal-close:hover { color: #f4f6f8; }
   </style>
 </head>
 <body>
   <main class="container">
     <span class="tag">Pedido Aprovado • R$ 27</span>
-    <h1>Parabéns pelo seu investimento em Inteligência Artificial para Iniciantes!</h1>
+    <h1>Parabéns pela sua aquisição de Inteligência Artificial para Iniciantes!</h1>
     <p class="lead">
       Seu pagamento foi processado com sucesso pela Cakto. O seu acesso já está liberado.
     </p>
@@ -99,13 +175,32 @@
       <h2>Próximos passos para acessar:</h2>
       <p>1. Verifique a caixa de entrada do e-mail cadastrado na hora da compra.</p>
       <p>2. Procure pela mensagem de confirmação enviada pela Cakto com seus dados de acesso.</p>
-      <p>3. Faça login na área de membros para comecar a usar os prompts e guias imediatamente.</p>
+      <p>3. Faça login na área de membros para começar a usar os prompts e guias imediatamente.</p>
     </div>
 
     <p class="small-note">
       Caso não encontre o e-mail em até 5 minutos, verifique sua pasta de Spam ou Lixo Eletrônico.
     </p>
   </main>
+
+  <footer class="site-footer">
+    <p class="footer-disclaimer">
+      Inteligência Artificial Prática para Iniciantes &bull; Conteúdo educativo sobre uso de ferramentas de IA no dia a dia.
+    </p>
+    <div class="footer-links">
+      <button type="button" data-legal="privacidade">Política de Privacidade</button>
+      <button type="button" data-legal="termos">Termos de Uso</button>
+      <button type="button" data-legal="aviso">Aviso Legal</button>
+    </div>
+  </footer>
+
+  <div id="legal-backdrop" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+    <div class="legal-modal">
+      <button type="button" class="legal-modal-close" aria-label="Fechar">&times;</button>
+      <h2 id="legal-title"></h2>
+      <div id="legal-body"></div>
+    </div>
+  </div>
 
   <script>
     if (typeof gtag === 'function') {
@@ -118,6 +213,53 @@
     if (typeof clarity === 'function') {
       clarity('set', 'thank_you_viewed', 'ia');
     }
+
+    (function () {
+      const legalDocs = {
+        privacidade: {
+          title: 'Política de Privacidade',
+          html: '<p>Respeitamos a sua privacidade em conformidade com a LGPD (Lei nº 13.709/2018). Esta página utiliza Google Analytics 4 e Microsoft Clarity para métricas agregadas de acesso e usabilidade.</p><p>Os dados de pagamento e entrega são processados em ambiente seguro pela plataforma Cakto.</p>'
+        },
+        termos: {
+          title: 'Termos de Uso',
+          html: '<p>O material digital "Inteligência Artificial Prática para Iniciantes" possui licença pessoal e intransferível para fins exclusivamente educativos, com garantia legal de 7 dias conforme o Art. 49 do Código de Defesa do Consumidor.</p>'
+        },
+        aviso: {
+          title: 'Aviso Legal',
+          html: '<p>Conteúdo estritamente educativo sobre o uso prático de ferramentas de Inteligência Artificial. Os resultados dependem exclusivamente da prática e aplicação individual. Este site não é afiliado ao Facebook, Instagram, Meta, Google ou Microsoft.</p>'
+        }
+      };
+
+      const backdrop = document.getElementById('legal-backdrop');
+      const titleEl = document.getElementById('legal-title');
+      const bodyEl = document.getElementById('legal-body');
+      const closeBtn = backdrop ? backdrop.querySelector('.legal-modal-close') : null;
+
+      function closeModal() {
+        if (backdrop) backdrop.classList.remove('open');
+      }
+
+      document.querySelectorAll('[data-legal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const doc = legalDocs[btn.getAttribute('data-legal')];
+          if (doc && backdrop) {
+            titleEl.textContent = doc.title;
+            bodyEl.innerHTML = doc.html;
+            backdrop.classList.add('open');
+          }
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (backdrop) {
+        backdrop.addEventListener('click', function (e) {
+          if (e.target === backdrop) closeModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeModal();
+      });
+    })();
   </script>
 </body>
 </html>
