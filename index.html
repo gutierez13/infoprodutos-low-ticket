@@ -33,7 +33,7 @@
       padding: 36px 16px;
     }
     .container {
-      max-width: 540px;
+      max-width: 520px;
       margin: 0 auto;
     }
     header {
@@ -68,59 +68,27 @@
       padding: 24px 20px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      margin: 0 auto;
-    }
-    .card h2 {
-      font-size: 20px;
-      margin-bottom: 8px;
-    }
-    .card p {
-      font-size: 14px;
-      color: #b7c0cd;
-      margin-bottom: 14px;
     }
     .card-media {
       width: 100%;
       border-radius: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       display: block;
       background: #0f1115;
     }
-    .card-bullets {
-      width: 100%;
-      list-style: none;
-      text-align: left;
-      margin-bottom: 18px;
-    }
-    .card-bullets li {
-      font-size: 14px;
-      color: #e2e8f0;
-      padding: 7px 0;
-      border-bottom: 1px solid #222731;
-    }
-    .card-bullets li:last-child { border-bottom: none; }
     .card-link {
-      display: block;
-      width: 100%;
+      display: inline-block;
       text-align: center;
       background: #22c55e;
       color: #09130c;
       font-weight: 700;
       font-size: 16px;
       text-decoration: none;
-      padding: 15px 18px;
+      padding: 14px 18px;
       border-radius: 8px;
-      margin-top: 4px;
+      margin-top: 6px;
     }
     .card-link:hover { filter: brightness(1.05); }
-    .small-note {
-      font-size: 12px;
-      color: #8b95a5;
-      margin-top: 12px;
-      margin-bottom: 0;
-    }
     .site-footer {
       margin-top: 28px;
       padding-top: 16px;
@@ -207,27 +175,19 @@
     </header>
 
     <article class="card">
-      <img class="card-media" src="Gemini_Generated_Image.jpeg" alt="Guia Prático: Controle Financeiro" />
+      <img class="card-media" src="Gemini_Generated_Image.jpg" alt="Guia Prático: Controle Financeiro" />
 
       <video class="card-media" controls playsinline preload="metadata">
         <source src="Guia de Organização Financeira Prática – Anúncio_720p_caption.mp4" type="video/mp4" />
         Seu navegador não suporta a reprodução de vídeo.
       </video>
 
-      <ul class="card-bullets">
-        <li>Raio-X de 5 minutos para identificar gastos invisíveis na rotina</li>
-        <li>Método simples de divisão de gastos com acompanhamento semanal</li>
-        <li>Plano prático de 30 dias com acesso imediato após o pagamento</li>
-      </ul>
-
-      <a id="checkout-cta" class="card-link utm-link" href="https://pay.cakto.com.br/b5aka5z_1439260">Garantir Guia de Finanças por R$ 27</a>
-
-      <p class="small-note">Pagamento processado com segurança via Cakto. Material digital de caráter educativo.</p>
+      <a class="card-link utm-link" href="COLE_AQUI_O_LINK_DE_FINANCAS_DA_CAKTO">Garantir Guia de Finanças por R$ 27</a>
     </article>
 
     <footer class="site-footer">
       <p class="footer-disclaimer">
-        Controle Financeiro Prático &bull; Conteúdo educativo sobre organização financeira pessoal. Os resultados variam conforme a dedicação e aplicação individual.
+        Conteúdo educativo em formato digital. Os resultados variam conforme a dedicação e aplicação individual.
       </p>
       <div class="footer-links">
         <button type="button" data-legal="privacidade">Política de Privacidade</button>
@@ -239,7 +199,7 @@
 
   <div id="legal-backdrop" class="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-title">
     <div class="legal-modal">
-      <button type="button" class="legal-modal-close" aria-label="Fechar">&times;</button>
+      <button type="button" class="legal-modal-close" aria-label="Fechar">×</button>
       <h2 id="legal-title"></h2>
       <div id="legal-body"></div>
     </div>
@@ -247,44 +207,27 @@
 
   <script>
     (function () {
-      const cta = document.getElementById('checkout-cta');
-      if (cta) {
-        if (window.location.search) {
-          try {
-            const target = new URL(cta.href);
-            const current = new URLSearchParams(window.location.search);
-            current.forEach(function (val, key) {
-              if (!target.searchParams.has(key)) target.searchParams.set(key, val);
-            });
-            cta.href = target.toString();
-          } catch (e) {}
-        }
-        cta.addEventListener('click', function () {
-          if (typeof gtag === 'function') {
-            gtag('event', 'begin_checkout_click', {
-              currency: 'BRL',
-              value: 27,
-              checkout_url: cta.href
-            });
-          }
-          if (typeof clarity === 'function') {
-            clarity('set', 'cta_clicked', cta.href);
-          }
+      if (window.location.search) {
+        document.querySelectorAll('a.utm-link').forEach(function (link) {
+          var currentHref = link.getAttribute('href');
+          if (!currentHref || currentHref.indexOf('COLE_AQUI_') === 0) return;
+          var sep = currentHref.indexOf('?') === -1 ? '?' : '&';
+          link.href = currentHref + sep + window.location.search.replace(/^\?/, '');
         });
       }
 
       const legalDocs = {
         privacidade: {
           title: 'Política de Privacidade',
-          html: '<p>Respeitamos a sua privacidade em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018). Utilizamos Google Analytics 4 e Microsoft Clarity para análise agregada de navegação e usabilidade.</p><p>Os pagamentos e entregas digitais são processados com segurança pela plataforma Cakto.</p>'
+          html: '<p>Respeitamos a sua privacidade em conformidade com a LGPD (Lei nº 13.709/2018). Utilizamos Google Analytics 4 e Microsoft Clarity para análise agregada de navegação e usabilidade.</p><p>Os pagamentos e entregas digitais são processados com segurança pela plataforma Cakto.</p>'
         },
         termos: {
           title: 'Termos de Uso',
-          html: '<p>O material digital "Controle Financeiro Prático" oferece licença pessoal e intransferível para fins educativos, com entrega via e-mail pela Cakto e garantia legal de 7 dias conforme o Art. 49 do CDC.</p>'
+          html: '<p>Os materiais digitais oferecem licença pessoal e intransferível para fins educativos, com entrega via e-mail pela Cakto e garantia legal de 7 dias conforme o Art. 49 do CDC.</p>'
         },
         aviso: {
           title: 'Aviso Legal',
-          html: '<p>Conteúdo estritamente educativo sobre organização financeira pessoal. Não constitui consultoria de investimentos nem garantia de resultados específicos sem dedicação e aplicação prática. Este site não é afiliado ao Facebook, Instagram, Meta, Google ou Microsoft.</p>'
+          html: '<p>Conteúdo estritamente educativo. Não há garantia de resultados específicos sem dedicação e aplicação prática. Este site não é afiliado ao Facebook, Instagram, Meta, Google ou Microsoft.</p>'
         }
       };
 
