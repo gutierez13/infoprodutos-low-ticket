@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Guias Práticos Digitais — Finanças &amp; IA</title>
+  <title>Controle Financeiro Prático — Guia Digital</title>
 
   <!-- Google tag (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3JYFQXZ604"></script>
@@ -33,12 +33,12 @@
       padding: 36px 16px;
     }
     .container {
-      max-width: 720px;
+      max-width: 540px;
       margin: 0 auto;
     }
     header {
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
     }
     .tag {
       display: inline-block;
@@ -61,14 +61,6 @@
       color: #c5ccd6;
       font-size: 15px;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-    @media (min-width: 640px) {
-      .grid { grid-template-columns: 1fr 1fr; }
-    }
     .card {
       background: #171a21;
       border: 1px solid #262b36;
@@ -76,29 +68,59 @@
       padding: 24px 20px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      margin: 0 auto;
     }
     .card h2 {
-      font-size: 19px;
+      font-size: 20px;
       margin-bottom: 8px;
     }
     .card p {
       font-size: 14px;
       color: #b7c0cd;
+      margin-bottom: 14px;
+    }
+    .card-media {
+      width: 100%;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: block;
+      background: #0f1115;
+    }
+    .card-bullets {
+      width: 100%;
+      list-style: none;
+      text-align: left;
       margin-bottom: 18px;
     }
+    .card-bullets li {
+      font-size: 14px;
+      color: #e2e8f0;
+      padding: 7px 0;
+      border-bottom: 1px solid #222731;
+    }
+    .card-bullets li:last-child { border-bottom: none; }
     .card-link {
-      display: inline-block;
+      display: block;
+      width: 100%;
       text-align: center;
       background: #22c55e;
       color: #09130c;
       font-weight: 700;
-      font-size: 15px;
+      font-size: 16px;
       text-decoration: none;
-      padding: 12px 16px;
+      padding: 15px 18px;
       border-radius: 8px;
+      margin-top: 4px;
     }
     .card-link:hover { filter: brightness(1.05); }
+    .small-note {
+      font-size: 12px;
+      color: #8b95a5;
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
     .site-footer {
       margin-top: 28px;
       padding-top: 16px;
@@ -179,32 +201,33 @@
 <body>
   <main class="container">
     <header>
-      <span class="tag">Guias Práticos Digitais • R$ 27</span>
-      <h1>Materiais educativos diretos ao ponto</h1>
-      <p class="lead">Escolha o guia que melhor atende ao seu momento atual.</p>
+      <span class="tag">Guia Prático Digital • R$ 27</span>
+      <h1>Controle Financeiro Prático</h1>
+      <p class="lead">Organize seus gastos semanais, identifique despesas invisíveis e estruture seu orçamento sem planilhas complicadas.</p>
     </header>
 
-    <section class="grid">
-      <article class="card">
-        <div>
-          <h2>Controle Financeiro Prático</h2>
-          <p>Organize seus gastos semanais, identifique despesas invisíveis e estruture seu orçamento sem planilhas complicadas.</p>
-        </div>
-        <a class="card-link utm-link" href="/piloto-financas/">Acessar Guia de Finanças</a>
-      </article>
+    <article class="card">
+      <img class="card-media" src="Gemini_Generated_Image.jpeg" alt="Guia Prático: Controle Financeiro" />
 
-      <article class="card">
-        <div>
-          <h2>IA Prática para Iniciantes</h2>
-          <p>Aprenda comandos simples para usar ferramentas de Inteligência Artificial na rotina de trabalho e estudos sem programar.</p>
-        </div>
-        <a class="card-link utm-link" href="/piloto-ia/">Acessar Guia de IA</a>
-      </article>
-    </section>
+      <video class="card-media" controls playsinline preload="metadata">
+        <source src="Guia de Organização Financeira Prática – Anúncio_720p_caption.mp4" type="video/mp4" />
+        Seu navegador não suporta a reprodução de vídeo.
+      </video>
+
+      <ul class="card-bullets">
+        <li>Raio-X de 5 minutos para identificar gastos invisíveis na rotina</li>
+        <li>Método simples de divisão de gastos com acompanhamento semanal</li>
+        <li>Plano prático de 30 dias com acesso imediato após o pagamento</li>
+      </ul>
+
+      <a id="checkout-cta" class="card-link utm-link" href="https://pay.cakto.com.br/b5aka5z_1439260">Garantir Guia de Finanças por R$ 27</a>
+
+      <p class="small-note">Pagamento processado com segurança via Cakto. Material digital de caráter educativo.</p>
+    </article>
 
     <footer class="site-footer">
       <p class="footer-disclaimer">
-        Conteúdos educativos em formato digital. Os resultados variam conforme a dedicação e aplicação individual.
+        Controle Financeiro Prático &bull; Conteúdo educativo sobre organização financeira pessoal. Os resultados variam conforme a dedicação e aplicação individual.
       </p>
       <div class="footer-links">
         <button type="button" data-legal="privacidade">Política de Privacidade</button>
@@ -224,24 +247,44 @@
 
   <script>
     (function () {
-      if (window.location.search) {
-        document.querySelectorAll('a.utm-link').forEach(function (link) {
-          link.href = link.getAttribute('href') + window.location.search;
+      const cta = document.getElementById('checkout-cta');
+      if (cta) {
+        if (window.location.search) {
+          try {
+            const target = new URL(cta.href);
+            const current = new URLSearchParams(window.location.search);
+            current.forEach(function (val, key) {
+              if (!target.searchParams.has(key)) target.searchParams.set(key, val);
+            });
+            cta.href = target.toString();
+          } catch (e) {}
+        }
+        cta.addEventListener('click', function () {
+          if (typeof gtag === 'function') {
+            gtag('event', 'begin_checkout_click', {
+              currency: 'BRL',
+              value: 27,
+              checkout_url: cta.href
+            });
+          }
+          if (typeof clarity === 'function') {
+            clarity('set', 'cta_clicked', cta.href);
+          }
         });
       }
 
       const legalDocs = {
         privacidade: {
           title: 'Política de Privacidade',
-          html: '<p>Respeitamos a sua privacidade em conformidade com a LGPD (Lei nº 13.709/2018). Utilizamos Google Analytics 4 e Microsoft Clarity para análise agregada de navegação e usabilidade.</p><p>Os pagamentos e entregas digitais são processados com segurança pela plataforma Cakto.</p>'
+          html: '<p>Respeitamos a sua privacidade em conformidade com a Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018). Utilizamos Google Analytics 4 e Microsoft Clarity para análise agregada de navegação e usabilidade.</p><p>Os pagamentos e entregas digitais são processados com segurança pela plataforma Cakto.</p>'
         },
         termos: {
           title: 'Termos de Uso',
-          html: '<p>Os materiais digitais oferecem licença pessoal e intransferível para fins educativos, com entrega via e-mail pela Cakto e garantia legal de 7 dias conforme o Art. 49 do CDC.</p>'
+          html: '<p>O material digital "Controle Financeiro Prático" oferece licença pessoal e intransferível para fins educativos, com entrega via e-mail pela Cakto e garantia legal de 7 dias conforme o Art. 49 do CDC.</p>'
         },
         aviso: {
           title: 'Aviso Legal',
-          html: '<p>Conteúdo estritamente educativo. Não há garantia de resultados específicos sem dedicação e aplicação prática. Este site não é afiliado ao Facebook, Instagram, Meta, Google ou Microsoft.</p>'
+          html: '<p>Conteúdo estritamente educativo sobre organização financeira pessoal. Não constitui consultoria de investimentos nem garantia de resultados específicos sem dedicação e aplicação prática. Este site não é afiliado ao Facebook, Instagram, Meta, Google ou Microsoft.</p>'
         }
       };
 
